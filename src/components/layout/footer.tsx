@@ -58,6 +58,9 @@ export function Footer() {
             </p>
             <ul className="space-y-2 text-xs sm:text-[13px] font-mono">
               <li>
+                <span className="text-slate-600">{SITE_CONFIG.phone}</span>
+              </li>
+              <li>
                 <ExternalLink
                   href={`mailto:${SITE_CONFIG.email}`}
                   className="text-slate-600 hover:text-slate-950 hover:underline transition-colors"

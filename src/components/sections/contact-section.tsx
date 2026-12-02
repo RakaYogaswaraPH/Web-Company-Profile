@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Mail, ArrowUpRight, Send, CheckCircle2, Loader2 } from "lucide-react";
+import { Mail, Phone, ArrowUpRight, Send, CheckCircle2, Loader2, AlertCircle } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { SITE_CONFIG } from "@/config/site";
 import { Container } from "@/components/ui/container";
@@ -16,15 +16,44 @@ export function ContactSection() {
   });
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
-    // Brief client simulation
-    setTimeout(() => {
-      setIsSubmitting(false);
+    setErrorMessage(null);
+
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          name: formData.name,
+          email: formData.email,
+          subject: formData.subject,
+          message: formData.message,
+        }),
+      });
+
+      const result = (await response.json()) as { success?: boolean; message?: string };
+
+      if (!response.ok || !result.success) {
+        throw new Error(result.message || "Gagal mengirim pesan. Silakan coba lagi.");
+      }
+
       setIsSubmitted(true);
-    }, 600);
+    } catch (error) {
+      setErrorMessage(
+        error instanceof Error
+          ? error.message
+          : "Terjadi kesalahan saat mengirim pesan. Silakan coba lagi atau hubungi kami langsung via email.",
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -59,6 +88,11 @@ export function ContactSection() {
                 <Mail className="size-3.5 shrink-0" />
                 <span>{SITE_CONFIG.email}</span>
               </ExternalLink>
+            </div>
+
+            <div className="flex items-center gap-2 text-xs font-mono text-slate-600 pt-1">
+              <Phone className="size-3.5 shrink-0 text-slate-500" />
+              <span>{SITE_CONFIG.phone}</span>
             </div>
           </div>
 
@@ -170,6 +204,16 @@ export function ContactSection() {
                         className="w-full border border-slate-300 bg-[#FBFBFA] px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-slate-950 focus:bg-white transition-colors resize-none min-h-[120px]"
                       />
                     </div>
+
+                    {errorMessage && (
+                      <div
+                        role="alert"
+                        className="flex items-start gap-2.5 border border-red-200 bg-red-50 px-4 py-3 text-xs text-red-700"
+                      >
+                        <AlertCircle className="size-4 shrink-0 mt-0.5" />
+                        <span>{errorMessage}</span>
+                      </div>
+                    )}
 
                     <button
                       type="submit"

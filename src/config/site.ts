@@ -7,8 +7,8 @@ export const SITE_CONFIG: SiteConfig = {
   description:
     "Penyedia layanan solusi teknologi informasi dan komunikasi: konsultan TIK, infrastruktur jaringan, pembangunan aplikasi, integrasi sistem, dan keamanan TIK.",
   url: "https://jamparingmasagi.co.id", // TODO(isi-konten): konfirmasi domain produksi
-  phone: "+62 22 0000000", // TODO(isi-konten): nomor telepon kantor
-  email: "kontak@jamparingmasagi.co.id", // TODO(isi-konten): email resmi perusahaan
+  phone: "(022) 2056 9801 & (022) 2057 3300",
+  email: "support@jmasagi.com",
   whatsapp: "628000000000", // TODO(isi-konten): nomor WhatsApp resmi
   offices: [
     {
